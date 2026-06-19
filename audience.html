@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="display"></div>
+<img id="img">
+<div id="timer"></div>
+
+<script type="module">
+import { listen } from "./app.js";
+
+listen((data)=>{
+
+  if(data.type==="text"){
+    display.innerText = data.value;
+    img.style.display="none";
+  }
+
+  if(data.type==="image"){
+    img.src = data.value;
+    img.style.display="block";
+  }
+
+  if(data.type==="blackout"){
+    display.innerText="";
+    img.style.display="none";
+    timer.innerText="";
+  }
+
+  if(data.type==="timer"){
+    timer.innerText = data.value;
+  }
+
+});
+</script>
+
+</body>
+</html>

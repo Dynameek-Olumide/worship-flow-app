@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>WorshipScreen Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <h1>WorshipScreen Pro</h1>
+  <input id="churchName" placeholder="Enter Church Name">
+  <button onclick="enterApp()">Enter</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div id="segment"></div>
+
+<div id="display"></div>
+
+<img id="projectImage">
+
+<div id="timer" class="timer-large">00:00</div>
+
+<!-- CONTROLS -->
+<div id="controls">
+
+<h4>PLAYLIST (SERVICE FLOW)</h4>
+
+<input id="playlistText" placeholder="Type item (song/scripture/hymn)">
+<button onclick="addToPlaylist()">Add to Playlist</button>
+
+<div id="playlist"></div>
+
+<button onclick="nextItem()">▶ Next Item</button>
+
+<button onclick="clearPlaylist()">Clear Playlist</button>
+
+<hr>
+
+<h4>PROGRAM TIMER</h4>
+<select id="segmentSelect"></select>
+
+<button onclick="startTimer()">Start</button>
+<button onclick="pauseTimer()">Pause</button>
+<button onclick="resetTimer()">Reset</button>
+
+<hr>
+
+<h4>SONGS</h4>
+<input id="songTitle" placeholder="Song Title">
+<textarea id="songLyrics" placeholder="Lyrics"></textarea>
+<button onclick="saveSong()">Save Song</button>
+
+<input id="search" oninput="renderSongs()" placeholder="Search Songs">
+<div id="songList"></div>
+
+<hr>
+
+<h4>MEDIA</h4>
+<input type="file" onchange="showImage(this.files[0])">
+
+<hr>
+
+<h4>SCREENS</h4>
+<button onclick="openAudience()">Open Audience</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

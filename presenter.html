@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>WorshipFlow - Presenter</h2>
+
+<button onclick="sendText()">Send Text</button>
+<button onclick="blackout()">Blackout</button>
+<button onclick="startTimer()">Start Timer</button>
+
+<br>
+
+<input type="file" onchange="uploadImage(event)">
+<br>
+
+<textarea id="textInput" placeholder="Type message"></textarea>
+<br>
+<button onclick="sendCustom()">Send Custom Text</button>
+
+<script type="module">
+import { send } from "./app.js";
+
+/* TEXT */
+window.sendText = function(){
+  send({type:"text", value:"Praise the Lord!"});
+};
+
+window.sendCustom = function(){
+  const text = document.getElementById("textInput").value;
+  send({type:"text", value:text});
+};
+
+/* BLACKOUT */
+window.blackout = function(){
+  send({type:"blackout"});
+};
+
+/* IMAGE */
+window.uploadImage = function(e){
+  const file = e.target.files[0];
+  const reader = new FileReader();
+
+  reader.onload = ()=>{
+    send({type:"image", value:reader.result});
+  };
+
+  reader.readAsDataURL(file);
+};
+
+/* TIMER */
+let t = 300;
+let interval;
+
+window.startTimer = function(){
+  clearInterval(interval);
+
+  interval = setInterval(()=>{
+
+    t--;
+
+    let m = Math.floor(Math.abs(t)/60);
+    let s = Math.abs(t)%60;
+
+    let text;
+
+    if(t > 0){
+      text = `${m}:${String(s).padStart(2,"0")}`;
+    } else {
+      text = `TIME UP\n-${m}:${String(s).padStart(2,"0")}`;
+    }
+
+    send({type:"timer", value:text});
+
+  },1000);
+};
+</script>
+
+</body>
+</html>
